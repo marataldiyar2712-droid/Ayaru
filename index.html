@@ -1,12 +1,388 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
+<!DOCTYPE html>  <html lang="ru">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Для Айару ❤️</title>  <style>  
+* { box-sizing:border-box; }  
+  
+body {  
+ margin:0;  
+ min-height:100vh;  
+ background:#303030;  
+ display:flex;  
+ justify-content:center;  
+ align-items:center;  
+ font-family:Georgia,serif;  
+ overflow:hidden;  
+ transition:background 1s;  
+}  
+  
+body.color {  
+ background:linear-gradient(135deg,#ffb6c9,#b8c9ff,#ffe4bd);  
+}  
+  
+.scene {  
+ width:100%;  
+ min-height:100vh;  
+ display:flex;  
+ flex-direction:column;  
+ justify-content:center;  
+ align-items:center;  
+ padding:20px;  
+ position:relative;  
+ text-align:center;  
+}  
+  
+h1 { color:#eee; font-size:25px; }  
+  
+button {  
+ background:#555;  
+ color:white;  
+ border:1px solid #aaa;  
+ padding:13px 35px;  
+ border-radius:8px;  
+ font-size:17px;  
+ margin-top:25px;  
+ cursor:pointer;  
+ box-shadow:0 5px 15px #0005;  
+}  
+  
+.hidden { display:none !important; }  
+  
+/* КОНВЕРТ */  
+  
+.envelope {  
+ width:280px;  
+ height:180px;  
+ background:#777;  
+ position:relative;  
+ box-shadow:0 20px 45px #0009;  
+ margin:50px 0 10px;  
+}  
+  
+.envelope:before {  
+ content:"";  
+ position:absolute;  
+ inset:0;  
+ background:#999;  
+ clip-path:polygon(0 0,50% 60%,100% 0);  
+ z-index:3;  
+ transition:1s;  
+ transform-origin:top;  
+}  
+  
+.envelope.open:before {  
+ transform:rotateX(180deg);  
+}  
+  
+.seal {  
+ position:absolute;  
+ left:50%;  
+ top:50%;  
+ transform:translate(-50%,-50%);  
+ width:65px;  
+ height:65px;  
+ border-radius:50%;  
+ background:#555;  
+ border:3px solid #aaa;  
+ color:#ddd;  
+ font-size:38px;  
+ display:grid;  
+ place-items:center;  
+ z-index:5;  
+}  
+  
+.envelope.open .seal { opacity:0; }  
+  
+.envelope:after {  
+ content:"";  
+ position:absolute;  
+ inset:0;  
+ background:#626262;  
+ clip-path:polygon(0 100%,50% 45%,100% 100%);  
+ z-index:2;  
+}  
+  
+/* ПИКСЕЛЬНЫЙ ПЕРСОНАЖ */  
+  
+.character {  
+ position:absolute;  
+ bottom:130px;  
+ left:50%;  
+ transform:translate(-50%,250px);  
+ transition:1.5s;  
+ z-index:6;  
+}  
+  
+.character.show {  
+ transform:translate(-50%,0);  
+}  
+  
+.pixel {  
+ display:grid;  
+ grid-template-columns:repeat(15,8px);  
+ grid-template-rows:repeat(22,8px);  
+}  
+  
+.pixel div { width:8px;height:8px; }  
+  
+.hand {  
+ font-size:25px;  
+ position:absolute;  
+ right:-25px;  
+ bottom:30px;  
+}  
+  
+/* ПИСЬМА */  
+  
+.letter {  
+ position:absolute;  
+ z-index:10;  
+ width:min(320px,85vw);  
+ padding:30px 20px;  
+ background:#dedbd4;  
+ color:#444;  
+ box-shadow:0 15px 45px #0008;  
+ opacity:0;  
+ transform:translateY(100px) scale(.7);  
+ transition:1s;  
+ pointer-events:none;  
+}  
+  
+.letter.show {  
+ opacity:1;  
+ transform:translateY(0) scale(1);  
+ pointer-events:auto;  
+}  
+  
+.letter h2 { font-size:24px; }  
+  
+/* КОРОБКА */  
+  
+.box-wrap {  
+ position:relative;  
+ margin-top:80px;  
+ width:190px;  
+ height:135px;  
+ display:flex;  
+ justify-content:center;  
+ align-items:center;  
+}  
+  
+.box {  
+ position:relative;  
+ width:190px;  
+ height:135px;  
+ background:#a76b82;  
+ border-radius:5px;  
+ box-shadow:0 20px 35px #0004;  
+ z-index:3;  
+}  
+  
+.box:before {  
+ content:"";  
+ position:absolute;  
+ width:210px;  
+ height:35px;  
+ left:-10px;  
+ top:-15px;  
+ background:#c78ba1;  
+ border-radius:5px;  
+ box-shadow:0 5px 10px #0003;  
+}  
+  
+.box:after {  
+ content:"♥";  
+ color:#ffe2e9;  
+ font-size:35px;  
+ position:absolute;  
+ top:45px;  
+ left:78px;  
+}  
+  
+.flower {  
+ position:absolute;  
+ font-size:90px;  
+ top:-10px;  
+ left:50%;  
+ transform:translateX(-50%) translateY(45px) scale(0);  
+ opacity:0;  
+ transition:0.8s cubic-bezier(0.22, 1, 0.36, 1);  
+ z-index:2;  
+ pointer-events:none;  
+}  
+  
+.flower.show {  
+ transform:translateX(-50%) translateY(-75px) scale(1);  
+ opacity:1;  
+}  
+  
+#colorScene h1 { color:white; text-shadow:0 2px 8px #0003; }  
+  
+/* ПОСЛЕДНЕЕ ПИСЬМО */  
+  
+.finalLetter {  
+ position:absolute;  
+ z-index:12;  
+ width:min(320px,85vw);  
+ background:#fff0dc;  
+ color:#694454;  
+ padding:30px 20px;  
+ box-shadow:0 15px 45px #0005;  
+ opacity:0;  
+ transform:translateY(100px) scale(.7);  
+ transition:1s;  
+ pointer-events:none;  
+}  
+  
+.finalLetter.show {  
+ opacity:1;  
+ transform:translateY(0) scale(1);  
+ pointer-events:auto;  
+}  
+  
+.finalLetter h2 { font-size:23px; }  
+  
+</style>  </head>  <body>  <!-- СЦЕНА 1 -->  <div class="scene" id="firstScene">  <h1>Для моей любимой Айару</h1>  <div class="envelope" id="envelope">  
+ <div class="seal">♥</div>  
+</div>  <div class="character" id="character">  
+ <div class="pixel" id="pixel"></div>  
+ <div class="hand">✉️</div>  
+</div>  <div class="letter" id="letter">  
+ <h2>Я люблю тебя, моя жена ❤️</h2>  
+ <p>Ты очень дорога мне.</p>  
+ <button onclick="continueStory()">Продолжить</button>  
+</div>  <button id="openBtn" onclick="openEnvelope()">Открыть ❤️</button>
 
-        <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body>
+</div>  <!-- СЦЕНА 2: ЦВЕТОК И КОРОБКА -->  <div class="scene hidden" id="colorScene">  <h1>У меня есть кое-что для тебя...</h1>  <div class="box-wrap">  
+ <div class="flower" id="flower">🌹</div>  
+ <div class="box" id="box"></div>  
+</div>  <button id="takeBtn" onclick="takeFlower()">Взять 🌹</button>
 
-       <script src="script.js"></script>
-    </body>
-</html>
+<button id="nextBtn" class="hidden" onclick="nextScene()">  
+ Дальше →  
+</button>  </div>  <!-- СЦЕНА 3: ПОСЛЕДНЕЕ ПИСЬМО -->  <div class="scene hidden" id="lastScene">  <h1>И ещё кое-что...</h1>  <div class="box-wrap">  
+ <div class="box" id="lastBox"></div>  
+</div>  <div class="finalLetter" id="finalLetter">  
+ <h2>А КСТАТИ...</h2>  
+ <p style="font-size:21px">  
+ Я ДОМААААААА ❤️  
+ </p>  
+ <p style="font-size:19px">  
+ скинь паже пизду  
+ </p>  
+ <p style="font-size:30px">💌❤️</p>  
+</div>  <button id="lastBtn" onclick="openLastLetter()">  
+ Открыть письмо  
+</button>  </div>  <script>  
+  
+// ПИКСЕЛЬНЫЙ ПЕРСОНАЖ (по картинке)  
+  
+const art = [  
+".....KKKKK.....",  
+"...KKHHHHHKK...",  
+"..KHHHHHHHHHK..",  
+"..KHHGGGGGHHK..",  
+".KHHHHHHHHHHHK.",  
+".KHHHHHHHHHHHK.",  
+".KHHHHHHHHHHHK.",  
+".KHHHHHKKHHHHK.",  
+".KHHHHKPPKHHHK.",  
+".KHHKPPWWWPPHK.",  
+".KHKPWPWWWPWPK.",  
+".KHKPWWKWWWPWK.",  
+".KHKPWWKWWWPWK.",  
+".KHKPPPPPPPPWK.",  
+".KHHKPPPPPPKHK.",  
+"..KKHHHHHHHHKK.",  
+"...KWWWWWWWWK..",  
+"..KWWKWWWWKWWK.",  
+"..KWKGGGGGGKWK.",  
+"..KWKGGGGGGKWK.",  
+"...KKGGGGGGKK..",  
+"...KKK....KKK.."  
+];  
+  
+const colors = {  
+ K:"#181818",  
+ H:"#3a3a3a",  
+ G:"#7a7a7a",  
+ P:"#f4d3b8",  
+ W:"#f5f5f5",  
+ ".":"transparent"  
+};  
+  
+const pixel=document.getElementById("pixel");  
+  
+art.forEach(row=>{  
+ [...row].forEach(char=>{  
+  const block=document.createElement("div");  
+  block.style.background=colors[char];  
+  pixel.appendChild(block);  
+ });  
+});  
+  
+// СЦЕНА 1  
+  
+function openEnvelope(){  
+ document.getElementById("openBtn").classList.add("hidden");  
+ document.getElementById("envelope").classList.add("open");  
+  
+ setTimeout(()=>{  
+  document.getElementById("character").classList.add("show");  
+ },400);  
+  
+ setTimeout(()=>{  
+  document.getElementById("letter").classList.add("show");  
+ },2200);  
+}  
+  
+// СЦЕНА 2  
+  
+function continueStory(){  
+ document.getElementById("firstScene").classList.add("hidden");  
+  
+ document.body.classList.add("color");  
+  
+ document.getElementById("colorScene").classList.remove("hidden");  
+  
+ setTimeout(()=>{  
+  document.getElementById("flower").classList.add("show");  
+ },500);  
+}  
+  
+function takeFlower(){  
+ const flower = document.getElementById("flower");  
+ flower.style.transform = "translateX(-50%) translateY(-130px) scale(0.3)";  
+ flower.style.opacity = "0";  
+  
+ document.getElementById("takeBtn").classList.add("hidden");  
+  
+ setTimeout(()=>{  
+  flower.classList.add("hidden");  
+  document.getElementById("nextBtn").classList.remove("hidden");  
+ },600);  
+}  
+  
+// СЦЕНА 3  
+  
+function nextScene(){  
+ document.getElementById("colorScene").classList.add("hidden");  
+ document.getElementById("lastScene").classList.remove("hidden");  
+}  
+  
+function openLastLetter(){  
+ document.getElementById("lastBtn").classList.add("hidden");  
+  
+ const box=document.getElementById("lastBox");  
+  
+ box.style.transition="1s";  
+ box.style.transform="scale(.8)";  
+  
+ setTimeout(()=>{  
+  document.getElementById("finalLetter").classList.add("show");  
+ },700);  
+}  
+  
+</script>  </body>  
+    </html>
